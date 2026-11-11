@@ -36,7 +36,7 @@ public class AutoAtstumas extends LinearOpMode {
         resetRuntime();
         while(!isStopRequested()){
 
-            if (x == 0){
+            if (x == 0){//
 
                 kP.setPower(0.6);
                 dP.setPower(0.6);
