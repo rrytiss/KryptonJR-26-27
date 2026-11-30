@@ -42,17 +42,24 @@ public class AutoMechanizmai {
         kG.setPower(0);
 
         sm.setPower(s);
-        sleep(1500);
+        sleep(1800);
         ///1
         pad.setPower(p);
-        sleep(500);
+        sleep(800);
         pad.setPower(0);
         pem.setPower(1);
-        sleep(1000);
+        sleep(1800);
         ///2
         pem.setPower(0);
         pad.setPower(p);
-        sleep(500);
+        sleep(800);
+        pem.setPower(1);
+        pad.setPower(0);
+        sm.setPower(0.65);
+        sleep(1800);
+        /// 3
+        pad.setPower(p);
+        sleep(800);
         pem.setPower(0);
         pad.setPower(0);
         sm.setPower(0);
@@ -63,6 +70,13 @@ public class AutoMechanizmai {
         dP.setPower(g);
         dG.setPower(g);
 
+    }
+
+    public void bausti(double g){
+        kP.setPower(g);
+        kG.setPower(-g);
+        dP.setPower(-g);
+        dG.setPower(g);
     }
     public void stopViršus(){
         pem.setPower(0);

@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@Autonomous(name = "AutoPark")
+@Autonomous(name = "TikPark")
 public class AutoTikParkavimas extends LinearOpMode {
     DcMotor kP, kG, dP, dG, pem, sm, pad;
     double t;

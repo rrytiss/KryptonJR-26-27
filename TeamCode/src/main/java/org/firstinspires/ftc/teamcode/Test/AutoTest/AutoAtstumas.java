@@ -1,12 +1,13 @@
-package org.firstinspires.ftc.teamcode.Auto.Laikai.Arti;
+package org.firstinspires.ftc.teamcode.Test.AutoTest;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-
-@Autonomous(name = "Arti1xKampu+Park")
-public class AutoKampuPark extends LinearOpMode {
+@Disabled
+@Autonomous
+public class AutoAtstumas extends LinearOpMode {
     DcMotor kP, kG, dP, dG, pem, sm, pad;
     double t;
     @Override
@@ -35,44 +36,22 @@ public class AutoKampuPark extends LinearOpMode {
         waitForStart();
         resetRuntime();
         while(!isStopRequested()){
-            telemetry.addData("t= ", t);
-            t = getRuntime();
 
+            if (x == 0){//
 
-            if (t < 2 && x == 0){
-                t = getRuntime();
-                kP.setPower(0);
-                dP.setPower(0);
-                dG.setPower(0);
-                kG.setPower(0);
-                sm.setPower(0.7);
-                sleep(1500);
-                ///1
-                pad.setPower(0.55);
-                sleep(500);
-                pad.setPower(0);
-                pem.setPower(1);
-                sleep(1000);
-                ///2
-                pem.setPower(0);
-                pad.setPower(0.5);
-                sleep(500);
-                pem.setPower(0);
-                pad.setPower(0);
-                sm.setPower(0);
-
-                x=1;
-            }
-
-            if (x == 1 && t > 3){
                 kP.setPower(0.6);
-                dP.setPower(-0.6);
+                dP.setPower(0.6);
                 dG.setPower(0.6);
-                kG.setPower(-0.6);
-                sleep(700);
-                x=3;
+                kG.setPower(0.6);
+                pad.setPower(0);
+                pem.setPower(0);
+                sm.setPower(0);
+                sleep(600); ///1000ms = 104cm 600ms = 60cm
+                x = 1;
+
             }
-            if (x==3 && t > 3){
+
+            if (x==1){
                 kP.setPower(-0);
                 dP.setPower(0);
                 dG.setPower(-0);

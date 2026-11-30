@@ -1,12 +1,13 @@
-package org.firstinspires.ftc.teamcode.Test;
+package org.firstinspires.ftc.teamcode.Test.AutoTest;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Mechanizmai.AutoMechanizmai;
 
+@Disabled
 @Autonomous(name = "Saudymas")
 public class AutoŠaudymas extends LinearOpMode {
     AutoMechanizmai auto = new AutoMechanizmai();

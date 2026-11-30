@@ -117,14 +117,18 @@ public class TeleOpFieldCentric3 extends LinearOpMode {
                 pem.setPower(-0.4);//-0.4
             }
             ///====================Šaudyklė==========================
-            if (gamepad1.right_trigger > 0.2){
-                sm.setPower(0.7);//0.75
-            } else if (gamepad1.right_trigger < 0.2){
+            if (gamepad1.left_trigger > 0.1) {
+                sm.setPower(0.68);//0.75
+            }
+            if (gamepad1.right_trigger > 0.1){
+                sm.setPower(0.7);//0,7
+            }
+            else if (gamepad1.right_trigger < 0.1){
                 sm.setPower(0.2);//0.2
             }
             ///=====================Padavimas=========================
             if (gamepad1.right_bumper){
-                pad.setPower(0.4);//0.6
+                pad.setPower(0.48);//0.6
             } else if (!gamepad1.right_bumper && !gamepad1.cross) {
                 pad.setPower(0.0);//0.0
             }  if (gamepad1.cross) {
