@@ -4,6 +4,7 @@ import com.arcrobotics.ftclib.drivebase.MecanumDrive;
 import com.qualcomm.hardware.motors.GoBILDA5202Series;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -21,7 +22,10 @@ public class TeleOpFieldCentric3 extends LinearOpMode {
     boolean prev = false;
     boolean MotorOn = false;
     DcMotor kP, dP, kG, dG; //Važiuoklė
-    DcMotor pem, sm, pad; //Paėmimas
+    DcMotor pem, sm; //Paėmimas
+    CRServo sukti;
+
+    Servo stab;
 
     GoBildaPinpointDriver odo;
     @Override
@@ -33,12 +37,13 @@ public class TeleOpFieldCentric3 extends LinearOpMode {
         kG = hardwareMap.get(DcMotor.class,  "kG");
         dG = hardwareMap.get(DcMotor.class,  "dG");
 
-        pad = hardwareMap.get(DcMotor.class, "pad");
+        sukti = hardwareMap.get(CRServo.class, "sukti");
+
         pem = hardwareMap.get(DcMotor.class, "pem");
         sm = hardwareMap.get(DcMotor.class, "sm");
+        stab = hardwareMap.get(Servo.class, "stab");
 
-        kP.setDirection(DcMotorSimple.Direction.REVERSE);
-        kG.setDirection(DcMotorSimple.Direction.REVERSE);
+
         dG.setDirection(DcMotorSimple.Direction.REVERSE);
         dP.setDirection(DcMotorSimple.Direction.REVERSE);
 
@@ -48,7 +53,11 @@ public class TeleOpFieldCentric3 extends LinearOpMode {
         dG.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         pem.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        pem.setDirection(DcMotorSimple.Direction.REVERSE);
+        sm.setDirection(DcMotorSimple.Direction.REVERSE);
 
+
+        stab.setDirection(Servo.Direction.REVERSE);
 
         /// =======================IMU==========================
 
@@ -79,9 +88,9 @@ public class TeleOpFieldCentric3 extends LinearOpMode {
             ///================VAŽIUOKLĖ=========================
 
 /// FieldCentric formulės:
-            double didPirmyn = gamepad1.right_stick_x;
-            double didBausme = -gamepad1.left_stick_y; ///STRAFE
-            double posukis = -gamepad1.left_stick_x;
+            double didPirmyn = -gamepad1.left_stick_y;
+            double didBausme = gamepad1.left_stick_x; ///STRAFE
+            double posukis = gamepad1.right_stick_x;
 
             Pose2D pos = odo.getPosition();
             double kampas = pos.getHeading(AngleUnit.RADIANS);
@@ -94,10 +103,10 @@ public class TeleOpFieldCentric3 extends LinearOpMode {
 
             double kp, dp, kg, dg;
 
-            kp = didPirmyn + didBausme - posukis;
+            kp = didPirmyn + didBausme + posukis;
             dp = didPirmyn - didBausme - posukis;
-            kg = didPirmyn + didBausme + posukis;
-            dg = didPirmyn - didBausme + posukis;
+            kg = didPirmyn - didBausme + posukis;
+            dg = didPirmyn + didBausme - posukis;
 
             kP.setPower(kp*0.8);
             dP.setPower(dp*0.8);
@@ -118,21 +127,29 @@ public class TeleOpFieldCentric3 extends LinearOpMode {
             }
             ///====================Šaudyklė==========================
             if (gamepad1.left_trigger > 0.1) {
-                sm.setPower(0.68);//0.75
+                sm.setPower(0.75);//0.75
             }
             if (gamepad1.right_trigger > 0.1){
-                sm.setPower(0.7);//0,7
+                sm.setPower(1.0);//1.0
             }
             else if (gamepad1.right_trigger < 0.1){
                 sm.setPower(0.2);//0.2
             }
             ///=====================Padavimas=========================
             if (gamepad1.right_bumper){
-                pad.setPower(0.48);//0.6
-            } else if (!gamepad1.right_bumper && !gamepad1.cross) {
-                pad.setPower(0.0);//0.0
-            }  if (gamepad1.cross) {
-                pad.setPower(-0.4);//-0.4
+                stab.setPosition(0.19);
+            }
+            if (!gamepad1.right_bumper){
+                stab.setPosition(0.05);
+            }
+            ///Bokštelis
+            if (gamepad1.dpad_right){
+                sukti.setPower(0.4);
+
+            }if (!gamepad1.dpad_right&& !gamepad1.dpad_left) {
+                sukti.setPower(0.0);//0.0
+            }  if (gamepad1.dpad_left) {
+                sukti.setPower(-0.4);//-0.4
             }
         }
     }
